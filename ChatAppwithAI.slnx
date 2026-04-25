@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="AIChat.Application/AIChat.Application.csproj" />
+  <Project Path="AIChat.Domain/AIChat.Domain.csproj" />
+  <Project Path="AIChat.Infrastructure/AIChat.Infrastructure.csproj" />
+  <Project Path="AIChat.Shared/AIChat.Shared.csproj" />
+  <Project Path="ChatAppwithAI/ChatAppwithAI.csproj" />
+</Solution>

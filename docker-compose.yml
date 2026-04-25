@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  api:
+    container_name: aichat-api
+    build:
+      context: .
+      dockerfile: ChatAppwithAI/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Server=db,1433;Database=ChatAppDB;User Id=sa;Password=ChatAI@123Strong!;TrustServerCertificate=True;
+    depends_on:
+      - sql
+
+  sql:
+    container_name: aichat-sql
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "ChatAI@123Strong!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+volumes:
+  sql_data:
